@@ -1,0 +1,19 @@
+# Ignore virtual environments
+rasavenv/
+.venv/
+
+# Ignore Python cache and bytecode
+__pycache__/
+*.pyc
+
+# Ignore editor/IDE files
+.idea/
+.vscode/
+
+# Ignore Docker build artifacts (if any)
+.docker/
+
+# Ignore Rasa specific output/temporary files that shouldn't be in the image
+.rasa/
+results/
+.pytest_cache/

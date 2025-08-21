@@ -14,8 +14,11 @@ app = create_app()
 
 with app.app_context():
     # Optional: Drop and recreate all tables (for dev/testing only)
-    db.drop_all()
-    db.create_all()
+    Complaint.query.delete()
+    Order.query.delete()
+    Product.query.delete()
+    User.query.delete()
+    db.session.commit()
 
     # ---- Users ----
     users = [
@@ -25,6 +28,8 @@ with app.app_context():
         User(username="dave", email="dave@example.com", phone="4444444444"),
         User(username="eve", email="eve@example.com", phone="5555555555"),
     ]
+    db.session.add_all(users)
+    db.session.commit()
 
     # ---- Products ----
     products = [
@@ -210,7 +215,7 @@ with app.app_context():
     ),
     ]
 
-    db.session.add_all(users + products)
+    db.session.add_all(products)
     db.session.commit()
 
     # ---- Orders ----

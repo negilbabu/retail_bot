@@ -43,7 +43,7 @@ gast==0.4.0
 google-auth==2.40.3
 google-auth-oauthlib==1.0.0
 google-pasta==0.2.0
-greenlet==3.2.3
+greenlet>=2.0,<4.0
 grpcio==1.73.0
 h11==0.16.0
 h5py==3.14.0
@@ -99,7 +99,7 @@ python-dotenv==1.1.0
 python-engineio==4.12.2
 python-socketio==5.13.0
 pytz==2022.7.1
-pywin32==310
+pywin32==310; sys_platform == "win32"
 PyYAML==6.0.2
 questionary==1.10.0
 randomname==0.1.5
@@ -135,11 +135,11 @@ tabulate==0.9.0
 tarsafe==0.0.4
 tensorboard==2.12.3
 tensorboard-data-server==0.7.2
-tensorflow==2.12.0
-tensorflow-estimator==2.12.0
-tensorflow-hub==0.13.0
-tensorflow-intel==2.12.0
-tensorflow-io-gcs-filesystem==0.31.0
+tensorflow==2.12.0 # Keep this version for consistency
+# tensorflow-estimator==2.12.0 # tensorflow usually pulls this
+# tensorflow-hub==0.13.0 # tensorflow usually pulls this
+# tensorflow-intel==2.12.0 # REMOVE OR COMMENT THIS LINE OUT
+tensorflow-io-gcs-filesystem==0.31
 termcolor==3.1.0
 terminaltables==3.1.10
 threadpoolctl==3.6.0
