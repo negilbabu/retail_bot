@@ -11,6 +11,13 @@ from .utils import STATUS_MAP, normalize_name, find_exact_product, find_product,
 
 api_blueprint = Blueprint("api", __name__)
 
+@api_blueprint.route('/health')
+def health_check():
+    try:
+        return {"status": "starting"}, 200
+    except Exception as e:
+        return {"status": f"unhealthy: {str(e)}"}, 500
+    
 @api_blueprint.route('/api/product_stock', methods=['GET'])
 def product_stock():
     product_name = request.args.get("product_name")

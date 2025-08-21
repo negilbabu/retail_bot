@@ -1,0 +1,6 @@
+# Add this content to .dockerignore in all three directories
+__pycache__/
+*.pyc
+*venv/
+.env
+instance/

@@ -1,0 +1,177 @@
+# version: '3.8'
+
+# services:
+  
+#   flask_api_service:
+#     build:
+#       context: ./Flask API
+#       dockerfile: Dockerfile
+#     container_name: flask_api
+#     ports:
+#       - "5000:5000"
+#     volumes:
+#       - flask_db_data:/app/instance  # Persist SQLite DB
+#     env_file:
+#       - ./.env
+#     environment:
+#       RASA_WEBHOOK_URL: http://rasa_service:5005/webhooks/rest/webhook
+#       FLASK_API_URL: http://flask_api_service:5000
+#       DATABASE_URL: sqlite:////app/instance/app.db
+
+#     healthcheck:
+#       test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
+#       interval: 30s
+#       timeout: 10s
+#       retries: 12
+#       start_period: 60s
+#     networks:
+#       - chatbot_network
+#     restart: always
+
+#   rasa_service:
+#     build:
+#       context: ./rasa
+#       dockerfile: Dockerfile
+#     container_name: rasa_core
+#     ports:
+#       - "5005:5005" # Rasa server
+#       - "5055:5055" # Action server
+#     volumes:
+#       - ./rasa/data:/app/data
+#       - ./rasa/actions:/app/actions
+#       - ./rasa/domain.yml:/app/domain.yml
+#       - ./rasa/config.yml:/app/config.yml
+#       - ./rasa/endpoints.yml:/app/endpoints.yml
+#       - ./rasa/credentials.yml:/app/credentials.yml
+#     env_file:
+#       - ./.env
+
+#     depends_on:
+#       flask_api_service:
+#         condition: service_healthy
+#     healthcheck:
+#       test: ["CMD", "curl", "-f", "http://localhost:5005/status"]
+#       interval: 30s
+#       timeout: 10s
+#       retries: 12
+#       start_period: 60s
+#     networks:
+#       - chatbot_network
+#     restart: always
+
+#   streamlit_ui_service:
+#     build:
+#       context: ./ui # Path to the directory containing UI's Dockerfile
+#       dockerfile: Dockerfile # Name of the Dockerfile within that directory
+#     container_name: chatbot_ui
+#     ports:
+#       - "8501:8501" # Streamlit UI port
+#     env_file:
+#       - ./.env # Load environment variables
+#     environment:
+#       # Explicitly set RASA_SERVER_URL for the Streamlit UI to point to the Rasa service name
+#       RASA_SERVER_URL: http://rasa_service:5005/webhooks/rest/webhook
+#     depends_on:
+#       rasa_service:
+#         condition: service_started # Wait for Rasa to start before launching the UI
+#     networks:
+#       - chatbot_network
+#     restart: always # Automatically restart if the container stops
+
+# volumes:
+#   flask_db_data:
+
+# networks:
+#   chatbot_network:
+#     driver: bridge
+
+
+
+version: '3.8'
+
+services:
+
+  flask_api_service:
+    build:
+      context: ./Flask API
+      dockerfile: Dockerfile
+    container_name: flask_api
+    ports:
+      - "5000:5000"
+    volumes:
+      - flask_db_data:/app/instance  # Persist SQLite DB using named volume
+      - ./Flask API/sample_data_seed:/app/sample_data_seed  # Mount seed script inside container
+    env_file:
+      - ./.env
+    environment:
+      RASA_WEBHOOK_URL: http://rasa_service:5005/webhooks/rest/webhook
+      FLASK_API_URL: http://flask_api_service:5000
+      DATABASE_URL: sqlite:////app/instance/app.db
+
+    healthcheck:
+      test: ["CMD-SHELL", "curl -s -o /dev/null -w ''%{http_code}'' http://localhost:5000/health | grep 200"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 90s
+
+    networks:
+      - chatbot_network
+    restart: always
+
+  rasa_service:
+    build:
+      context: ./rasa
+      dockerfile: Dockerfile
+    container_name: rasa_core
+    ports:
+      - "5005:5005" # Rasa server
+      - "5055:5055" # Action server
+    volumes:
+      - ./rasa/data:/app/data
+      - ./rasa/actions:/app/actions
+      - ./rasa/domain.yml:/app/domain.yml
+      - ./rasa/config.yml:/app/config.yml
+      - ./rasa/endpoints.yml:/app/endpoints.yml
+      - ./rasa/credentials.yml:/app/credentials.yml
+    env_file:
+      - ./.env
+
+    depends_on:
+      flask_api_service:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5005/status"]
+      interval: 30s
+      timeout: 10s
+      retries: 12
+      start_period: 60s
+    networks:
+      - chatbot_network
+    restart: always
+
+
+  streamlit_ui_service:
+    build:
+      context: ./ui # Path to the directory containing UI's Dockerfile
+      dockerfile: Dockerfile # Name of the Dockerfile within that directory
+    container_name: chatbot_ui
+    ports:
+      - "8501:8501" # Streamlit UI port
+    env_file:
+      - ./.env # Load environment variables
+    environment:
+      RASA_SERVER_URL: http://rasa_service:5005/webhooks/rest/webhook
+    depends_on:
+      rasa_service:
+        condition: service_started
+    networks:
+      - chatbot_network
+    restart: always
+
+volumes:
+  flask_db_data: # Named volume (Docker manages persistence)
+
+networks:
+  chatbot_network:
+    driver: bridge

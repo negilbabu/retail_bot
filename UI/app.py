@@ -16,7 +16,11 @@ if "dynamic_buttons" not in st.session_state:
     st.session_state.dynamic_buttons = []
 
 # --- Rasa Endpoint ---
-rasa_endpoint = "http://localhost:5005/webhooks/rest/webhook"
+##Local
+# rasa_endpoint = "http://localhost:5005/webhooks/rest/webhook"
+
+#Prod
+rasa_endpoint = "http://rasa_service:5005/webhooks/rest/webhook"
 
 # --- Display Previous Messages ---
 for message in st.session_state.messages:

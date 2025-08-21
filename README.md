@@ -82,7 +82,7 @@ rasa run actions
 This server connects to the database.
 ```bash
 # Assuming your flask app file is named 'api.py'
-python main.py
+python app.py
 ```
 
 **Terminal 3: Run the Rasa Server**
@@ -104,42 +104,60 @@ Once all four services are running, a new tab should open in your browser with t
 
 ## 📁 Project Structure
 
-Retail Chatbot/
-├── Flask API/
-│   ├── app/
-│   │   ├── models.py
-│   │   ├── extensions.py
-│   │   ├── routes.py
-│   │   ├── config.py
-│   │   ├── __init__.py
-│   │   ├── utils.py
-│   ├── instance/
-│   │   ├── app.db
-│   ├── migrations/
-│   ├── sample_data_seed.py
-│   ├── main.py (runs Flask app)
-│   ├── requirements.txt
-│   ├── wsgi.py
-|── .env 
-├── rasa/
-│   ├── domain.yml
-│   ├── data/
-│   │   └── nlu.yml / stories.yml / rules.yml
-│   ├── actions/
-│   │   └── actions.py
-│   ├── config.yml
-│   ├── endpoints.yml
-│   ├── domain.yml
-│   ├── requirements.txt
-│   └── credentials.yml
-│
-├── ui/                          # Frontend 
-│   ├── app.py
-│   ├──requirements.txt    
-│
-├── .env                         # Environment variables
-├── README.md
-└── .gitignore   
+Retail Chatbot/ 
+├── Flask API/ 
+│ ├── pyvenv/ 
+│ ├── app/ 
+│ │ ├── models.py 
+│ │ ├── extensions.py 
+│ │ ├── routes.py 
+│ │ ├── config.py 
+│ │ ├── __init__.py 
+│ │ ├── utils.py 
+│ ├── instance/ 
+│ │ ├── app.db 
+│ ├── migrations/ 
+│ ├── sample_data_seed.py 
+│ ├── main.py (runs Flask app) 
+│ ├── requirements.txt 
+│ ├── wsgi.py 
+│ ├── Dockerfile
+│ ├── .dockerignore
+| 
+├── rasa/ 
+│ ├── rasavenv/ 
+│ ├── domain.yml 
+│ ├── data/ 
+│ │ └── nlu.yml 
+│ │ └── stories.yml 
+│ │ └──  rules.yml 
+|
+│ ├── actions/ 
+│ │ └── actions.py 
+│ │ └──  __init__.py
+│ ├── models/ 
+│ ├── results/ 
+│ ├── config.yml 
+│ ├── endpoints.yml 
+│ ├── entrypoint.sh
+│ ├── domain.yml 
+│ ├── requirements.txt 
+│ └── credentials.yml 
+│ ├── Dockerfile
+│ ├── .dockerignore
+|
+│ ├── ui/ # Frontend 
+│ ├── uivenv/ 
+│ ├── app.py 
+│ ├──requirements.txt
+│ ├── Dockerfile
+│ ├── .dockerignore
+|
+├── .env # Environment variables 
+├── README.md 
+|── .docker-compose
+└── .gitignore
+
 
 - Required ports:
 
