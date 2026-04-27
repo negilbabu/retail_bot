@@ -1,171 +1,103 @@
-# RetailBot: A Sophisticated Chatbot for Online Mobile Shop
+<h1 align="center">
+  Customer Support Chatbot - MobiAssist | AI-Powered Retail Ecosystem 📱🤖
+</h1>
 
+<p align="center">
+  <strong>A sophisticated, multi-service Conversational AI platform for automated mobile retail management.</strong>
+</p>
 
-This repository contains the source code for **MobiAssist**, a sophisticated, AI-powered chatbot designed to enhance customer interaction within an online mobile phone store retail environment. Built using the Rasa Open Source framework, this project demonstrates a comprehensive approach to chatbot development, from NLU data creation and dialogue management to backend integration and front-end user interface design.
+<p align="center">
+  <img src="https://img.shields.io/badge/Rasa_Open_Source-3.6-7048f0?style=for-the-badge&logo=rasa&logoColor=white" alt="Rasa" />
+  <img src="https://img.shields.io/badge/Flask-Backend_API-000000?style=for-the-badge&logo=flask&logoColor=white" alt="Flask" />
+  <img src="https://img.shields.io/badge/Python-3.10-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
+  <img src="https://img.shields.io/badge/UI-Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="Streamlit" />
+  <img src="https://img.shields.io/badge/Docker-Orchestrated-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" />
+</p>
 
-This project was developed as part of the "Advanced Conversational UI Design and Chatbot Development" module.
+---
 
-## ✨ Features
+## 📖 Project Overview
 
-- **Order Management:** Allows users to track status of their orders in real-time and cancel recent orders.
-- **Complaint Handling:** Guides users through a step-by-step process to file a complaint, offering troubleshooting tips or escalating to a human agent.
-- **Product Inquiry:** Provides information on product availability, pricing, and features.
-- **Purchase Workflow:** Assists users in placing new orders directly through the chat interface.
-- **Natural Conversation:** Handles greetings, goodbyes, and digressions gracefully.
+**MobiAssist** is a production-oriented chatbot ecosystem designed to automate customer lifecycle management for an online mobile store. Developed as part of an **Advanced Conversational UI** module, the system moves beyond simple FAQs by integrating a **Rasa-driven NLU brain** with a **Flask-managed relational database**. It handles complex logic such as real-time order tracking, automated complaint escalation, and interactive purchase workflows.
 
-## 🛠️ Tech Stack
+## 🚀 Architectural Highlights
 
-- **Conversational AI:** Rasa Open Source 3.6 (NLU and Core)
-- **Backend API:** Flask
-- **Database:** SQLite3
-- **Frontend UI:** Streamlit
-- **Programming Language:** Python 3.10
+The system is built on a **Decoupled Multi-Service Architecture**, ensuring scalability and separation of concerns:
+
+- **Conversational Intelligence (Rasa 3.6):** Utilizes a sophisticated pipeline for intent classification and entity extraction. The dialogue management is governed by custom rules and stories that handle context-switching and digressions gracefully.
+- **Custom Action Layer:** A dedicated action server executes complex Python logic, acting as the bridge between user intent and backend data.
+- **RESTful Data API (Flask):** A robust backend service managing the **SQLite3** persistence layer. This ensures that the chatbot’s responses are always grounded in real-time inventory and user data.
+- **Reactive Interface (Streamlit):** A modern, high-performance frontend providing a seamless chat experience for end-users.
+
+---
+
+## 🛠️ Enterprise Tech Stack
+
+| Layer | Technology | Key Usage |
+| :--- | :--- | :--- |
+| **Conversational Engine** | **Rasa Open Source** | NLU, Dialogue management, and NLP pipelines. |
+| **Action Server** | **Rasa SDK** | Custom logic execution and API orchestration. |
+| **Backend API** | **Flask** | Relational data management and business logic. |
+| **Database** | **SQLite3** | ACID-compliant storage for orders and products. |
+| **Frontend UI** | **Streamlit** | Client-side chat interface and data visualization. |
+| **Deployment** | **Docker & Compose** | Containerized multi-service orchestration. |
+
+---
+
+## ✨ Key Features
+
+### 📦 Lifecycle Management
+- **Real-time Order Tracking:** Users can query the current status of their purchases via unique identifiers.
+- **Order Cancellation:** Secure workflow to cancel recent orders directly through the chat interface.
+
+### 🛠️ Intelligent Support
+- **Complaint Handling:** A guided, step-by-step process for filing complaints, including automated troubleshooting and escalation to human agents.
+- **Product Inquiries:** Dynamic lookup of pricing, features, and availability for the latest mobile devices.
+
+### 🛒 Conversational Commerce
+- **Purchase Workflow:** Assists users in selecting products and placing new orders without leaving the conversation.
+- **Natural Interaction:** Handles small talk, greetings, and contextual digressions to maintain a human-like flow.
+
+---
+
+## 🛡️ Engineering Excellence
+
+- **Data Integrity:** Implemented a `sample_data_seed.py` utility for reproducible database states and testing.
+- **Service Orchestration:** Fully containerized using **Docker Compose**, managing port mapping and internal networking across four distinct services.
+- **Clean NLU Design:** Structured `nlu.yml` and `domain.yml` files with distinct entity roles and groups for high classification accuracy.
 
 ---
 
 ## 🚀 Getting Started
 
-Follow these instructions to set up and run the chatbot on your local machine.
+### Prerequisites
+* Python 3.10
+* Docker & Docker Compose (Recommended)
 
-### 1. Prerequisites
+### Local Setup (Manual)
+1. **Clone the Repo:** `git clone https://github.com/negilbabu/retail_bot.git`
+2. **Initialize Database:**
+   ```bash
+   cd Flask\ API/
+   python sample_data_seed.py
+3. Train AI Model:
 
-- Python 3.10
-- Pip (Python package installer)
-- A virtual environment tool (like `venv`) is highly recommended.
-
-### 2. Setup and Installation
-
-**Step 1: Clone the repository**
-```bash
-git clone https://github.com/negilbabu/retail_bot.git
-cd retail-bot
-```
-
-**Step 2: Create and activate a virtual environment for each directory**
-```bash
-# For Windows
-python -m venv venv
-venv\Scripts\activate
-
-# For macOS/Linux
-python3 -m venv venv
-source venv/bin/activate
-```
-
-**Step 3: Install all required dependencies**
-A `requirements.txt` file is included with all the necessary Python packages.
-```bash
-pip install -r requirements.txt
-```
-*(Note: If you don't have a `requirements.txt` file, you can create one with `pip freeze > requirements.txt` after installing rasa, flask, and streamlit manually.)*
-
-**Step 4: Train the Rasa model**
-This command will train the NLU and dialogue models based on the data in the `data/`, `domain.yml`, and `config.yml` files.
-```bash
+Bash
+cd Rasa/
 rasa train
-```
-Initialize Database from Flask API/ 
-```bash
-python python sample_data_seed.py
-```
-### 3. How to Run the Chatbot
 
-You need to run **four** separate services in **four** separate terminals from the project's root directory.
+4. Running the Ecosystem
+    The project requires four services running simultaneously:
 
-**Terminal 1: Run the Rasa Action Server**
-This server runs your custom Python code (`actions/actions.py`).
-```bash
-rasa run actions
-```
+    Action Server: rasa run actions (Port 5055)
 
-**Terminal 2: Run the Flask API Server**
-This server connects to the database.
-```bash
-# Assuming your flask app file is named 'api.py'
-python app.py
-```
+    Rasa Server: rasa run --enable-api --cors "*" (Port 5005)
 
-**Terminal 3: Run the Rasa Server**
-This server handles the main NLU and dialogue logic.
-```bash
-rasa run --enable-api --cors "*"
-```
+    Flask API: python app.py (Port 8000)
 
-**Terminal 4: Run the Streamlit Frontend**
-This starts the user interface.
-```bash
-# Assuming your streamlit app file is named 'app.py'
-streamlit run app.py
-```
-
-Once all four services are running, a new tab should open in your browser with the Streamlit chat interface, ready to go!
-
----
-
-## 📁 Project Structure
-
-Retail Chatbot/ 
-├── Flask API/ 
-│ ├── pyvenv/ 
-│ ├── app/ 
-│ │ ├── models.py 
-│ │ ├── extensions.py 
-│ │ ├── routes.py 
-│ │ ├── config.py 
-│ │ ├── __init__.py 
-│ │ ├── utils.py 
-│ ├── instance/ 
-│ │ ├── app.db 
-│ ├── migrations/ 
-│ ├── sample_data_seed.py 
-│ ├── main.py (runs Flask app) 
-│ ├── requirements.txt 
-│ ├── wsgi.py 
-│ ├── Dockerfile
-│ ├── .dockerignore
-| 
-├── rasa/ 
-│ ├── rasavenv/ 
-│ ├── domain.yml 
-│ ├── data/ 
-│ │ └── nlu.yml 
-│ │ └── stories.yml 
-│ │ └──  rules.yml 
-|
-│ ├── actions/ 
-│ │ └── actions.py 
-│ │ └──  __init__.py
-│ ├── models/ 
-│ ├── results/ 
-│ ├── config.yml 
-│ ├── endpoints.yml 
-│ ├── entrypoint.sh
-│ ├── domain.yml 
-│ ├── requirements.txt 
-│ └── credentials.yml 
-│ ├── Dockerfile
-│ ├── .dockerignore
-|
-│ ├── ui/ # Frontend 
-│ ├── uivenv/ 
-│ ├── app.py 
-│ ├──requirements.txt
-│ ├── Dockerfile
-│ ├── .dockerignore
-|
-├── .env # Environment variables 
-├── README.md 
-|── .docker-compose
-└── .gitignore
+    Frontend UI: streamlit run app.py (Port 3000)
 
 
-- Required ports:
+📄 License
 
-    - `5005` (Rasa)
-
-    - `5055` (Rasa Actions)
-
-    - `3000` (Reflex)
-
-    - `8000` (Reflex backend)
-
+This project is licensed under the MIT License.
